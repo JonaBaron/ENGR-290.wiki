@@ -10,5 +10,7 @@ For simplicity, Timer0 is a good choice for PWM because it’s widely used in Ar
 # Code example
 
 void setup_timer0() {
+
     // Timer0 is chosen; we will configure it in the following steps.
+
 }
