@@ -9,7 +9,7 @@
 # Code example
 
 ### Timer Setup
-
+```c
 void setup_timer0() {
     // Set Timer0 to Fast PWM mode
     TCCR0A |= (1 << WGM00) | (1 << WGM01);   // Fast PWM mode
