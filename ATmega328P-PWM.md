@@ -8,10 +8,10 @@
 
 # Code example
 
-Timer Setup
+### Timer Setup
 
-
-void setup() {
+```c
+void setup_timer0() {
     // Set Timer0 to Fast PWM mode
     TCCR0A |= (1 << WGM00) | (1 << WGM01);   // Fast PWM mode
     
@@ -21,18 +21,20 @@ void setup() {
     // Set OC0A (PB3) as output
     DDRB |= (1 << PB3);                       // Set PB3 as output
 }
+### Setting the Duty Cycle
 
-Setting the Duty Cycle
-
+```c
 void set_pwm_duty_cycle(uint8_t duty_cycle) {
     // Set the duty cycle (0-255)
     OCR0A = duty_cycle;  // Output compare register controls the duty cycle
 }
 
-Main Function
+### Main Function
 
-int loop() {
+int main() {
+    setup_timer0();  // Initialize Timer0 for PWM
 
+    while (1) {
         // Gradually increase brightness
         for (uint8_t i = 0; i < 255; i++) {
             set_pwm_duty_cycle(i);  // Set duty cycle
@@ -44,4 +46,6 @@ int loop() {
             set_pwm_duty_cycle(i);  // Set duty cycle
             _delay_ms(10);           // Wait
         }
+    }
 }
+
