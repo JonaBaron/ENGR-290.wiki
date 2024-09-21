@@ -22,7 +22,7 @@ void setup_timer0() {
 }
 
 
-### Setting the Duty Cycle
+## Setting the Duty Cycle
 
 ```c
 void set_pwm_duty_cycle(uint8_t duty_cycle) {
@@ -30,7 +30,7 @@ void set_pwm_duty_cycle(uint8_t duty_cycle) {
     OCR0A = duty_cycle;  // Output compare register controls the duty cycle
 }
 
-### Main Function
+## Main Function
 ```c
 int loop() {
 
