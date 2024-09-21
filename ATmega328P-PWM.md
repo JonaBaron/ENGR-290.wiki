@@ -9,31 +9,46 @@
 # Code example
 
 void setup() {
+
     // Set Timer0 to Fast PWM mode
+
     TCCR0A |= (1 << WGM00) | (1 << WGM01);   // Fast PWM mode
     
     // Set prescaler to 64
+
     TCCR0B |= (1 << CS01) | (1 << CS00);     // Prescaler = 64
     
     // Set OC0A (PB3) as output
+
     DDRB |= (1 << PB3);                       // Set PB3 as output
 }
 
 void set_pwm_duty_cycle(uint8_t duty_cycle) {
+
     // Set the duty cycle (0-255)
+
     OCR0A = duty_cycle;  // Output compare register controls the duty cycle
+
 }
 
 int loop() {
+
         // Gradually increase brightness
+
         for (uint8_t i = 0; i < 255; i++) {
+
             set_pwm_duty_cycle(i);  // Set duty cycle
+
             _delay_ms(10);           // Wait
+
         }
         
         // Gradually decrease brightness
+
         for (uint8_t i = 255; i > 0; i--) {
+
             set_pwm_duty_cycle(i);  // Set duty cycle
+
             _delay_ms(10);           // Wait
 
     }
