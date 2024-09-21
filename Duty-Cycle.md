@@ -12,3 +12,13 @@ Setting the Duty Cycle in Code:
 
    * You set the duty cycle by writing a value (0 to 255 for an 8-bit timer) to the Output Compare Register (OCR0A).
    * For example, writing 127 to OCR0A sets the duty cycle to approximately 50% (since 127 is half of 255), dimming the LED to a medium brightness.
+
+# Code example
+
+void set_pwm_duty_cycle(uint8_t duty_cycle) {
+
+    // Set the duty cycle (0-255)
+
+    OCR0A = duty_cycle;  // Output compare register controls the duty cycle
+
+}
