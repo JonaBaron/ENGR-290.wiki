@@ -4,9 +4,12 @@
 
 # Code example
 void setup_timer0() {
+
     // Set Timer0 to Fast PWM mode
+
     TCCR0A |= (1 << WGM00) | (1 << WGM01);   // Fast PWM mode
 
     // Set prescaler to 64
+
     TCCR0B |= (1 << CS01) | (1 << CS00);     // Prescaler = 64
 }
