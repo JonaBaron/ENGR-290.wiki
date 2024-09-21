@@ -21,7 +21,7 @@ void setup_timer0() {
     DDRB |= (1 << PB3);                       // Set PB3 as output
 }
 
-
+```c
 ## Setting the Duty Cycle
 
 ```c
@@ -29,7 +29,7 @@ void set_pwm_duty_cycle(uint8_t duty_cycle) {
     // Set the duty cycle (0-255)
     OCR0A = duty_cycle;  // Output compare register controls the duty cycle
 }
-
+```c
 ## Main Function
 ```c
 int loop() {
