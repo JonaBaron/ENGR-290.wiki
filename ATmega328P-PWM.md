@@ -8,9 +8,6 @@
 
 # Code example
 
-Here's the corrected text in GitHub wiki format for your code:
-
-```
 ## Timer Setup
 
 ```c
