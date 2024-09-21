@@ -14,7 +14,7 @@ Here's the corrected text in GitHub wiki format for your code:
 ## Timer Setup
 
 ```c
-void setup_timer0() {
+void setup() {
     // Set Timer0 to Fast PWM mode
     TCCR0A |= (1 << WGM00) | (1 << WGM01);   // Fast PWM mode
     
@@ -38,10 +38,8 @@ void set_pwm_duty_cycle(uint8_t duty_cycle) {
 ## Main Function
 
 ```c
-int main() {
-    setup_timer0();  // Initialize Timer0 for PWM
+int loop() {
 
-    while (1) {
         // Gradually increase brightness
         for (uint8_t i = 0; i < 255; i++) {
             set_pwm_duty_cycle(i);  // Set duty cycle
@@ -53,19 +51,6 @@ int main() {
             set_pwm_duty_cycle(i);  // Set duty cycle
             _delay_ms(10);           // Wait
         }
-    }
 }
 ```
 
-### Description
-
-This code sets up Timer0 on the ATmega328P to generate a PWM signal on pin PB3 (OC0A). The brightness of an LED connected to this pin is controlled by adjusting the duty cycle in a continuous loop, gradually increasing and decreasing the brightness.
-
-### Usage
-
-1. Ensure the LED is connected to pin PB3 with a suitable current-limiting resistor.
-2. Upload the code to the ATmega328P microcontroller.
-3. The LED should gradually fade in and out.
-```
-
-Feel free to copy and paste this as needed!
