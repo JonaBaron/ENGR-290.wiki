@@ -6,3 +6,9 @@ The ATmega328P has three timers: Timer0, Timer1, and Timer2.
 * Timer2: Another 8-bit timer, similar to Timer0.
 
 For simplicity, Timer0 is a good choice for PWM because it’s widely used in Arduino projects.
+
+# Code example
+
+void setup_timer0() {
+    // Timer0 is chosen; we will configure it in the following steps.
+}
